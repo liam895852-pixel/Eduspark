@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Edu Spark: Ignite Your Curiosity | @edusparkofficial001</title>
+  <meta name="description" content="Welcome to Edu Spark, a place where learning becomes simple, interesting and enjoyable! Easy Science concepts, Board exam preparation, notes, and Q&A." />
+  <meta name="keywords" content="Edu Spark, edusparkofficial001, Science concepts, Board exam preparation, Class 10 Science, Class 12 Biology, Study tips, Educational Shorts" />
+  <meta name="theme-color" content="#064e3b" />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            spark: {
+              forest: '#052e16',
+              deep: '#064e3b',
+              emerald: '#059669',
+              mint: '#10b981',
+              light: '#d1fae5',
+              gold: '#f59e0b',
+              amber: '#fbbf24',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Typography & Mobile Touch Defaults */
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* 3D Flashcard Flip Animation */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Hide scrollbar for horizontal category pills while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Subtle pulse for floating creator + button */
+    @keyframes sparkRing {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+    .floating-plus-btn {
+      animation: sparkRing 2.6s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 pb-24 md:pb-10">
+
+  <!-- =====================================================================
+       EASY MOBILE CONFIGURATION & CHANNEL DATA (EDITABLE ON YOUR PHONE)
+       ===================================================================== -->
+  <script id="eduspark-data-script">
+    // Official Channel Constants
+    const CHANNEL_URL = "https://youtube.com/@edusparkofficial001?si=nkX7wqZQZx2GUMbn";
+    const CHANNEL_HANDLE = "@edusparkofficial001";
+    const QR_IMAGE_SRC = "1000462523.jpg";
+    const QR_FALLBACK_SRC = "https://placehold.co/512x512/052e16/fbbf24?text=EDU+SPARK+QR";
+
+    // Exact case-sensitive Creator PIN required to unlock the Creator Upload Platform
+    const CREATOR_PIN = "lalitmohanb274";
+
+    // Pre-loaded Edu Spark Videos (Clicking any video card redirects directly to YouTube)
+    const DEFAULT_VIDEOS = [
+      {
+        id: "fLu2Xaua02w",
+        title: "Photosynthesis | Science | Easy Explanation & Board Exam Notes",
+        category: "Class 10 Science",
+        duration: "Video",
+        description: "Complete step-by-step explanation of Photosynthesis with important board exam points and diagrams.",
+        featured: true
+      },
+      {
+        id: "tWURWRPuus0",
+        title: "Rancidity Explanation | Class 10 Science | Easy & Exam-Ready",
+        category: "Class 10 Science",
+        duration: "Video",
+        description: "Understand oxidation, rancidity in food, and prevention methods for Class 10 Board Exams.",
+        featured: true
+      },
+      {
+        id: "laZEDCqpcl8",
+        title: "Refraction of Light | Class 10 Science | Easy Explanation",
+        category: "Class 10 Science",
+        duration: "Video",
+        description: "Learn laws of refraction, refractive index, and light bending concepts clearly.",
+        featured: true
+      },
+      {
+        id: "fGWsxdPTFBg",
+        title: "Structure of Atom Explained | Easy & Clear Concept for Students",
+        category: "Foundation Science",
+        duration: "Video",
+        description: "Subatomic particles, atomic models, and electronic configuration simplified.",
+        featured: true
+      },
+      {
+        id: "CvV_wggKwa8",
+        title: "Human Reproduction Explained | Easy & Clear Concept for Students",
+        category: "Biology",
+        duration: "Video",
+        description: "Clear, student-friendly breakdown of Human Reproduction for board exam preparation.",
+        featured: false
+      },
+      {
+        id: "_fRK6c8N4TM",
+        title: "Reproduction in Plant Explained | Easy & Clear Concept",
+        category: "Biology",
+        duration: "Video",
+        description: "Pollination, fertilization, and seed formation explained with simple visual steps.",
+        featured: false
+      },
+      {
+        id: "wQLFstPeRLQ",
+        title: "Brain Explained | Class 10 & 12 Biology | Easy & Clear Concept",
+        category: "Biology",
+        duration: "Video",
+        description: "Parts of the human brain—Forebrain, Midbrain, and Hindbrain functions made easy.",
+        featured: false
+      },
+      {
+        id: "CIMLy4M-1D8",
+        title: "Plant Hormone Explained | Class 10 Biology | Easy & Clear Concept",
+        category: "Biology",
+        duration: "Video",
+        description: "Auxin, Gibberellin, Cytokinin, and Abscisic acid tricks for quick memory.",
+        featured: false
+      }
+    ];
+
+    // Study Notes & Important Q&A Library
+    const STUDY_NOTES = [
+      {
+        id: "note-1",
+        title: "Photosynthesis & Nutrition Complete Notes",
+        subject: "Class 10 Biology",
+        tag: "Board Exam Notes",
+        readTime: "4 min read",
+        summary: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (in presence of Sunlight & Chlorophyll). Covers stomata opening/closing, light vs dark reactions, and important board questions.",
+        keyPoints: [
+          "Autotrophic nutrition occurs in green plants using chlorophyll.",
+          "Three main events: Absorption of light energy, conversion to chemical energy & splitting of water, reduction of CO₂ to carbohydrates.",
+          "Guard cells regulate the opening and closing of stomatal pores.",
+          "Important Exam Q: Why do desert plants take up CO₂ at night? Ans: To prevent water loss through transpiration during hot days."
+        ],
+        videoId: "fLu2Xaua02w"
+      },
+      {
+        id: "note-2",
+        title: "Chemical Reactions: Oxidation & Rancidity Sheet",
+        subject: "Class 10 Chemistry",
+        tag: "Quick Revision",
+        readTime: "3 min read",
+        summary: "Crisp revision notes on oxidation, corrosion, and rancidity with real-life examples and NCERT textbook answers.",
+        keyPoints: [
+          "Rancidity is the aerial oxidation of fats and oils in food resulting in bad smell and taste.",
+          "Prevention methods: Adding antioxidants (BHA/BHT), flushing bags with Nitrogen gas, refrigeration, and airtight containers.",
+          "Exam Tip: Chips packets are flushed with Nitrogen because N₂ is unreactive and prevents oxidation."
+        ],
+        videoId: "tWURWRPuus0"
+      },
+      {
+        id: "note-3",
+        title: "Light: Reflection & Refraction Formula Capsule",
+        subject: "Class 10 Physics",
+        tag: "Formula Sheet",
+        readTime: "5 min read",
+        summary: "All mirror and lens formulas, sign conventions, Snell's Law, and refractive index shortcuts in one place.",
+        keyPoints: [
+          "Snell's Law: sin(i) / sin(r) = constant (n₂₁).",
+          "Refractive Index (n) = Speed of light in vacuum (c) / Speed of light in medium (v).",
+          "Mirror Formula: 1/f = 1/v + 1/u | Lens Formula: 1/f = 1/v - 1/u.",
+          "Power of Lens: P = 1/f (in meters), SI unit is Dioptre (D)."
+        ],
+        videoId: "laZEDCqpcl8"
+      },
+      {
+        id: "note-4",
+        title: "Human Brain & Plant Hormones Memory Tricks",
+        subject: "Class 10 & 12 Biology",
+        tag: "Smart Study Tips",
+        readTime: "4 min read",
+        summary: "Never confuse Cerebrum, Cerebellum, and Medulla again! Includes mnemonics for all 5 phytohormones.",
+        keyPoints: [
+          "Forebrain (Cerebrum): Thinking, memory, voluntary actions, sensory processing.",
+          "Hindbrain: Cerebellum (balance & posture), Pons (respiration), Medulla (involuntary actions like heartbeat & BP).",
+          "Plant Growth Promoters: Auxin (cell elongation), Gibberellin (stem growth), Cytokinin (cell division).",
+          "Growth Inhibitor: Abscisic Acid (ABA) — causes wilting of leaves (stress hormone)."
+        ],
+        videoId: "wQLFstPeRLQ"
+      },
+      {
+        id: "note-5",
+        title: "7-Day Smart Board Exam Revision Blueprint",
+        subject: "Study Strategy",
+        tag: "Smart Study Tips",
+        readTime: "3 min read",
+        summary: "How to revise your entire Science syllabus in 7 days using Active Recall, Pomodoro sessions, and NCERT diagrams.",
+        keyPoints: [
+          "Rule 1: Never just re-read notes—close the book and write down everything you remember (Active Recall).",
+          "Rule 2: Practice neat, labeled diagrams (Human Brain, Stomata, Ray Diagrams) — they fetch guaranteed marks.",
+          "Rule 3: Solve previous 5 years' board questions under timed 3-hour conditions."
+        ],
+        videoId: ""
+      }
+    ];
+
+    // Default Quiz Questions
+    const DEFAULT_QUIZ_QUESTIONS = [
+      {
+        subject: "Class 10 Chemistry",
+        question: "Which gas is flushed into bags of chips to prevent rancidity?",
+        options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+        correct: 1,
+        explanation: "Nitrogen (N₂) is an inert/unreactive gas that prevents fats and oils from oxidizing."
+      },
+      {
+        subject: "Class 10 Biology",
+        question: "Which part of the human brain maintains posture and balance of the body?",
+        options: ["Cerebrum", "Medulla", "Cerebellum", "Hypothalamus"],
+        correct: 2,
+        explanation: "The Cerebellum (part of the hindbrain) coordinates voluntary movements, posture, and balance."
+      },
+      {
+        subject: "Class 10 Biology",
+        question: "Which plant hormone is known as a growth inhibitor and causes wilting of leaves?",
+        options: ["Auxin", "Cytokinin", "Gibberellin", "Abscisic Acid"],
+        correct: 3,
+        explanation: "Abscisic Acid (ABA) inhibits plant growth and promotes dormancy and leaf wilting."
+      },
+      {
+        subject: "Class 10 Physics",
+        question: "When a ray of light travels from air into glass, how does it bend?",
+        options: ["Away from the normal", "Towards the normal", "Without bending", "Reflects back 100%"],
+        correct: 1,
+        explanation: "Glass is optically denser than air, so light slows down and bends towards the normal."
+      },
+      {
+        subject: "Class 10 Biology",
+        question: "What are the tiny pores on the surface of leaves responsible for gas exchange called?",
+        options: ["Xylem", "Stomata", "Phloem", "Chloroplast"],
+        correct: 1,
+        explanation: "Stomata are microscopic pores surrounded by guard cells that control gas exchange and transpiration."
+      }
+    ];
+
+    // Default Flashcards for Quick Revision
+    const DEFAULT_FLASHCARDS = [
+      { front: "What is Rancidity?", back: "Slow oxidation of oils and fats present in food materials resulting in bad smell and taste.", subject: "Class 10 Chemistry" },
+      { front: "Formula of Snell's Law", back: "sin i / sin r = constant (Refractive Index n)", subject: "Class 10 Physics" },
+      { front: "Function of Medulla Oblongata", back: "Controls involuntary actions like blood pressure, salivation, and vomiting.", subject: "Class 10 Biology" },
+      { front: "What does Auxin do in plants?", back: "Promotes cell elongation and helps plants bend towards light (phototropism).", subject: "Class 10 Biology" },
+      { front: "Atomic Number (Z) equals...", back: "Number of protons in the nucleus of an atom (also equals electrons in a neutral atom).", subject: "Foundation Science" }
+    ];
+
+    // Live mutable arrays populated on initialization
+    let QUIZ_QUESTIONS = [...DEFAULT_QUIZ_QUESTIONS];
+    let FLASHCARDS = [...DEFAULT_FLASHCARDS];
+  </script>
+
+  <!-- Toast Notification Container (No alert() or confirm() used anywhere) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[110] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-emerald-100 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button onclick="switchPage('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 border-2 border-amber-400 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M47 10L48.8 15.2L54 17L48.8 18.8L47 24L45.2 18.8L40 17L45.2 15.2L47 10Z" fill="#FBBF24"/>
+            <path d="M16 20L28 15L40 20L28 25L16 20Z" fill="#F59E0B"/>
+            <path d="M21 22.5V27.5C21 27.5 24 30 28 30C32 30 35 27.5 35 27.5V22.5" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+            <text x="19" y="43" fill="#FBBF24" font-family="Georgia, serif" font-weight="bold" font-size="18">ES</text>
+            <path d="M16 49C21 47 26 48 32 51C38 48 43 47 48 49V53C43 51 38 52 32 55C26 52 21 51 16 53V49Z" fill="#10B981" stroke="#FBBF24" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-emerald-950 dark:text-emerald-300 block leading-none">
+            EDU SPARK
+          </span>
+          <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 tracking-wider uppercase block mt-0.5">
+            Ignite Your Curiosity
+          </span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 bg-emerald-50/80 dark:bg-slate-800/80 p-1 rounded-full border border-emerald-100 dark:border-slate-700">
+        <button onclick="switchPage('home')" data-nav="home" class="nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all">Home</button>
+        <button onclick="switchPage('videos')" data-nav="videos" class="nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>Videos</span>
+          <span class="bg-red-500 text-white text-[10px] px-1.5 py-0.2 rounded-full">YT</span>
+        </button>
+        <button onclick="switchPage('notes')" data-nav="notes" class="nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all">Notes & Q&A</button>
+        <button onclick="switchPage('practice')" data-nav="practice" class="nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all">Quiz & Flashcards</button>
+        <button onclick="switchPage('community')" data-nav="community" class="nav-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all">Ask & QR</button>
+      </nav>
+
+      <!-- Right Actions: Subscribe & Dark Mode -->
+      <div class="flex items-center gap-2">
+        <a href="https://youtube.com/@edusparkofficial001?si=nkX7wqZQZx2GUMbn" target="_blank" rel="noopener noreferrer"
+           class="bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>Subscribe</span>
+        </a>
+
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode"
+                class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-emerald-100 dark:hover:bg-slate-700 transition-colors">
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 pt-5 pb-12">
+
+    <!-- ===================================================================
+         PAGE 1: HOME
+         =================================================================== -->
+    <section id="page-home" class="page-section space-y-10">
+      
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white p-6 sm:p-10 shadow-xl border border-emerald-700/50">
+        <div class="absolute -top-20 -right-20 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Text & Mission -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-800/80 border border-emerald-600/60 text-amber-300 text-xs sm:text-sm font-semibold">
+              <span>🌿</span>
+              <span>EDU SPARK • @edusparkofficial001</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Ignite Your Curiosity. <span class="inline-block animate-bounce">💚</span>
+            </h1>
+
+            <p class="text-emerald-100 text-base sm:text-lg leading-relaxed">
+              Welcome to <strong class="text-amber-300">Edu Spark</strong>, a place where learning becomes simple, interesting and enjoyable! Our mission is to make education easier through creative explanations, beautiful notes and effective learning techniques.
+            </p>
+
+            <div class="bg-black/25 border border-amber-400/30 rounded-2xl px-4 py-3 text-center sm:text-left">
+              <p class="text-xs sm:text-sm font-extrabold tracking-widest text-amber-300 uppercase">
+                🌟 LEARN BETTER • STUDY SMARTER • GROW BRIGHTER
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="switchPage('videos')"
+                      class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/20 flex items-center gap-2 transition-transform active:scale-95">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Explore Video Lessons</span>
+              </button>
+
+              <a href="https://youtube.com/@edusparkofficial001?si=nkX7wqZQZx2GUMbn" target="_blank" rel="noopener noreferrer"
+                 class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm sm:text-base shadow-lg flex items-center gap-2 transition-transform active:scale-95">
+                <span>🔔 Subscribe on YouTube</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2 text-xs font-semibold text-emerald-200">
+              <span>❤️ Love learning? Don't forget to:</span>
+              <a href="https://youtube.com/@edusparkofficial001?si=nkX7wqZQZx2GUMbn" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition">👍 LIKE</a>
+              <a href="https://youtube.com/@edusparkofficial001?si=nkX7wqZQZx2GUMbn" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition">🔔 SUBSCRIBE</a>
+              <button onclick="shareChannel()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition cursor-pointer">📤 SHARE</button>
+            </div>
+          </div>
+
+          <!-- Right Card: Official Edu Spark Channel QR Image (1000462523.jpg) -->
+          <div class="lg:col-span-5">
+            <div class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-amber-400/80 max-w-sm mx-auto text-center space-y-3">
+              <div class="flex items-center justify-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Scan Channel QR Code</span>
+              </div>
+
+              <button type="button" onclick="openQrPreviewModal()" class="group relative block mx-auto rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-slate-700 shadow-inner focus:outline-none">
+                <img src="1000462523.jpg"
+                     alt="Edu Spark YouTube Channel QR Code"
+                     onerror="this.onerror=null;this.src='https://placehold.co/512x512/052e16/fbbf24?text=EDU+SPARK+QR';"
+                     class="w-48 h-48 sm:w-52 sm:h-52 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <span class="sr-only">Open full-screen QR code preview</span>
+              </button>
+
+              <div>
+                <p class="font-display font-extrabold text-base text-emerald-950 dark:text-white">EDU SPARK</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">@edusparkofficial001</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="copyChannelLink()"
+                        class="py-2.5 px-3 rounded-xl bg-emerald-50 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-slate-700 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                  <span>📋 Copy Link</span>
+                </button>
+                <button onclick="openQrPreviewModal()"
+                        class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                  <span>🔍 Full QR View</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What You'll Find Here (6 Core Pillars) -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">📚 Everything You Need to Succeed</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">What You'll Find Here</h2>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Crafted for clear concepts & confident exam prep</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div onclick="switchPage('videos')" class="cursor-pointer group bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 shadow-sm hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">✨</div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Easy-to-Understand Science</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Complex Physics, Chemistry, and Biology chapters explained with simple everyday examples.</p>
+          </div>
+
+          <div onclick="switchPage('notes')" class="cursor-pointer group bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 shadow-sm hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">📖</div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Important Notes & Explanations</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Clean, structured chapter summaries and formula sheets ready for instant revision.</p>
+          </div>
+
+          <div onclick="switchPage('practice')" class="cursor-pointer group bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 shadow-sm hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-950/50 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">🎯</div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Board Exam Preparation</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Targeted NCERT coverage, high-weightage topics, and practice quizzes to boost your score.</p>
+          </div>
+
+          <div onclick="switchPage('notes')" class="cursor-pointer group bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 shadow-sm hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 dark:bg-sky-950/50 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">💡</div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Smart Study Tips & Tricks</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Memory mnemonics, active recall techniques, and focus tools to help you study smarter.</p>
+          </div>
+
+          <div onclick="switchPage('videos')" class="cursor-pointer group bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 shadow-sm hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-lime-100 dark:bg-lime-950/50 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">🌱</div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Educational Shorts & Revision</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Bite-sized visual concepts so you can revise anywhere, anytime on your phone.</p>
+          </div>
+
+          <div onclick="switchPage('practice')" class="cursor-pointer group bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 shadow-sm hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-purple-100 dark:bg-purple-950/50 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">📝</div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Important Questions & Answers</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Most expected exam questions with crystal-clear, step-by-step model answers.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Videos Preview (Clicking redirects directly to YouTube) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-red-600 dark:text-red-400">▶ Watch on YouTube</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Popular Edu Spark Lessons</h2>
+          </div>
+          <button onclick="switchPage('videos')" class="text-sm font-bold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1">
+            <span>All Videos</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div id="featured-videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         PAGE 2: DEDICATED VIDEOS HUB (CLICKS REDIRECT TO YOUTUBE)
+         =================================================================== -->
+    <section id="page-videos" class="page-section hidden space-y-6">
+      
+      <div class="bg-gradient-to-r from-emerald-950 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
+            <span>🎬 Edu Spark Video Library</span>
+            <span>•</span>
+            <span>@edusparkofficial001</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Watch & Learn on YouTube</h1>
+          <p class="text-sm text-emerald-100 max-w-xl">
+            Click or tap any video card below to open its exact YouTube video page and watch on <strong>Edu Spark</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Search & Category Filter Bar -->
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="video-category-filters">
+          <button onclick="filterVideos('All')" data-vcat="All" class="vcat-btn px-4 py-2 rounded-full text-xs font-bold bg-emerald-700 text-white shrink-0">All Videos</button>
+          <button onclick="filterVideos('Class 10 Science')" data-vcat="Class 10 Science" class="vcat-btn px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">Class 10 Science</button>
+          <button onclick="filterVideos('Biology')" data-vcat="Biology" class="vcat-btn px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">Biology</button>
+          <button onclick="filterVideos('Foundation Science')" data-vcat="Foundation Science" class="vcat-btn px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">Foundation Science</button>
+          <button onclick="filterVideos('Shorts')" data-vcat="Shorts" class="vcat-btn px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">Educational Shorts</button>
+        </div>
+
+        <div class="relative w-full sm:w-64">
+          <input type="text" id="video-search-input" oninput="renderAllVideos()" placeholder="Search topic (e.g., Brain, Light)..."
+                 class="w-full pl-9 pr-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+      </div>
+
+      <!-- Videos Grid -->
+      <div id="all-videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         PAGE 3: NOTES & IMPORTANT Q&A LIBRARY
+         =================================================================== -->
+    <section id="page-notes" class="page-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">📖 Study Material & Revision</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Beautiful Notes & Important Q&A</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Tap any chapter note to read key exam points, formulas, and jump to the matching YouTube lesson.</p>
+        </div>
+
+        <input type="text" id="notes-search-input" oninput="renderNotes()" placeholder="Search notes or formulas..."
+               class="w-full sm:w-64 px-4 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+      </div>
+
+      <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PAGE 4: PRACTICE QUIZ, FLASHCARDS & POMODORO STUDY TIMER
+         =================================================================== -->
+    <section id="page-practice" class="page-section hidden space-y-8">
+      
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">🎯 Active Learning Tools</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-0.5">Practice Quiz, Flashcards & Focus Timer</h1>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left 7 Cols: Interactive Science Board Quiz -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h2 class="text-xl font-extrabold flex items-center gap-2">
+              <span>📝</span>
+              <span>Board Exam Quick Quiz</span>
+            </h2>
+            <span id="quiz-progress" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+              Question 1 / 5
+            </span>
+          </div>
+
+          <div id="quiz-body" class="space-y-4">
+            <span id="quiz-subject-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 text-[11px] font-extrabold"></span>
+            <p id="quiz-question" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white"></p>
+            <div id="quiz-options" class="space-y-2.5"></div>
+            <div id="quiz-explanation" class="hidden p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/60 text-sm text-slate-800 dark:text-amber-200"></div>
+            <div class="flex items-center justify-between pt-2">
+              <span id="quiz-score-badge" class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Score: 0</span>
+              <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm transition">
+                Next Question →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Flashcards + Pomodoro Timer -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Interactive Revision Flashcard -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h2 class="text-lg font-extrabold">🃏 Concept Flashcards</h2>
+              <span id="flashcard-counter" class="text-xs font-bold text-slate-500">1 / 5</span>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span id="flashcard-subject" class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold"></span>
+            </div>
+
+            <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer h-44 select-none">
+              <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+                <div class="absolute inset-0 backface-hidden rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-950 text-white p-5 flex flex-col items-center justify-center text-center shadow-md border border-emerald-600">
+                  <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold mb-2">Tap Card to Flip</span>
+                  <p id="flashcard-front" class="font-bold text-base sm:text-lg"></p>
+                </div>
+                <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-emerald-950 p-5 flex flex-col items-center justify-center text-center shadow-md">
+                  <span class="text-[10px] uppercase tracking-widest text-emerald-900 font-extrabold mb-2">Answer / Concept</span>
+                  <p id="flashcard-back" class="font-bold text-sm sm:text-base"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="prevFlashcard()" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs">← Previous</button>
+              <button onclick="nextFlashcard()" class="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs">Next Card →</button>
+            </div>
+          </div>
+
+          <!-- Built-in Pomodoro Focus Timer -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-3">
+            <div class="flex items-center justify-center gap-2">
+              <span class="text-lg">⏱️</span>
+              <h2 class="text-lg font-extrabold">Smart Study Focus Timer</h2>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">25-Minute Deep Study Session • Stay Distraction-Free</p>
+            <div id="pomodoro-display" class="text-4xl font-display font-extrabold text-emerald-700 dark:text-emerald-400 tracking-wider py-2">
+              25:00
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <button id="pomo-start-btn" onclick="togglePomodoro()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs transition">
+                ▶ Start Focus
+              </button>
+              <button onclick="resetPomodoro()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs transition">
+                ↺ Reset
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PAGE 5: COMMUNITY, TOPIC REQUEST & CHANNEL QR
+         =================================================================== -->
+    <section id="page-community" class="page-section hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Request a Video Topic Form -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold uppercase">
+            💡 Student Doubt & Topic Box
+          </span>
+          <h2 class="text-2xl font-extrabold">Request a Video Topic</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Struggling with a tough Science chapter or need notes on a specific topic? Let Edu Spark know!
+          </p>
+
+          <form onsubmit="submitTopicRequest(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Your Name & Class</label>
+              <input type="text" id="req-name" required placeholder="e.g., Aarav • Class 10"
+                     class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Subject</label>
+              <select id="req-subject" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500">
+                <option>Class 10 Science</option>
+                <option>Class 12 Biology</option>
+                <option>Physics Concepts</option>
+                <option>Chemistry Concepts</option>
+                <option>Board Exam Study Tips</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Topic or Question You Want Explained</label>
+              <textarea id="req-topic" rows="3" required placeholder="Write the chapter name or concept you want a video on..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm shadow transition">
+              🚀 Submit Topic Request
+            </button>
+          </form>
+
+          <div id="student-requests-list" class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2"></div>
+        </div>
+
+        <!-- Join the Edu Spark Family Card + QR -->
+        <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold uppercase">
+              🌿 Edu Spark Family
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Thank you for being a part of the Edu Spark family!</h2>
+            <p class="text-emerald-100 text-sm leading-relaxed">
+              Every Like, Subscribe, and Share helps us create more free, easy-to-understand Science explanations and notes for students everywhere.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 bg-white/10 rounded-2xl p-4 border border-white/10">
+              <button type="button" onclick="openQrPreviewModal()" class="shrink-0 rounded-xl overflow-hidden border-2 border-amber-400 bg-white p-1">
+                <img src="1000462523.jpg"
+                     alt="Edu Spark QR Code"
+                     onerror="this.onerror=null;this.src='https://placehold.co/256x256/052e16/fbbf24?text=EDU+SPARK+QR';"
+                     class="w-24 h-24 object-cover rounded-lg" />
+              </button>
+              <div class="space-y-1 text-center sm:text-left">
+                <p class="text-xs font-bold text-amber-300 uppercase">Official YouTube Handle</p>
+                <p class="font-mono text-xs break-all text-white">https://youtube.com/@edusparkofficial001?si=nkX7wqZQZx2GUMbn</p>
+                <button type="button" onclick="openQrPreviewModal()" class="text-xs font-bold text-amber-300 hover:underline pt-1 inline-block">
+                  🔍 Tap to View Full-Screen QR
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <a href="https://youtube.com/@edusparkofficial001?si=nkX7wqZQZx2GUMbn" target="_blank" rel="noopener noreferrer"
+               class="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition">
+              <span>🔔 Visit & Subscribe on YouTube</span>
+            </a>
+            <button onclick="shareChannel()"
+                    class="w-full py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm flex items-center justify-center gap-2 transition">
+              <span>📤 Share Edu Spark with Friends</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8 px-4 text-center space-y-3">
+    <p class="font-display font-extrabold text-emerald-900 dark:text-emerald-400 text-base">
+      🌿 EDU SPARK – IGNITE YOUR CURIOSITY!
+    </p>
+    <p class="text-xs font-bold tracking-widest text-amber-600 dark:text-amber-400 uppercase">
+      🌟 LEARN BETTER • STUDY SMARTER • GROW BRIGHTER
+    </p>
+    <div class="flex items-center justify-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-400 pt-1">
+      <a href="https://youtube.com/@edusparkofficial001?si=nkX7wqZQZx2GUMbn" target="_blank" rel="noopener noreferrer" class="hover:text-red-600">👍 LIKE</a>
+      <span>•</span>
+      <a href="https://youtube.com/@edusparkofficial001?si=nkX7wqZQZx2GUMbn" target="_blank" rel="noopener noreferrer" class="hover:text-red-600">🔔 SUBSCRIBE</a>
+      <span>•</span>
+      <button onclick="shareChannel()" class="hover:text-emerald-600">📤 SHARE</button>
+    </div>
+    <p class="text-[11px] text-slate-400 pt-2">
+      © 2026 Edu Spark (@edusparkofficial001). Built mobile-first for students & creators.
+    </p>
+  </footer>
+
+  <!-- =====================================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ===================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex items-center justify-around py-1.5 px-1 shadow-lg">
+    <button onclick="switchPage('home')" data-mnav="home" class="mnav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+      <span class="text-lg leading-none mb-0.5">🏠</span>
+      <span>Home</span>
+    </button>
+    <button onclick="switchPage('videos')" data-mnav="videos" class="mnav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-bold text-slate-500 dark:text-slate-400 relative">
+      <span class="text-lg leading-none mb-0.5">🎬</span>
+      <span>Videos</span>
+      <span class="absolute top-0.5 right-1.5 w-2 h-2 rounded-full bg-red-500"></span>
+    </button>
+    <button onclick="switchPage('notes')" data-mnav="notes" class="mnav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-bold text-slate-500 dark:text-slate-400">
+      <span class="text-lg leading-none mb-0.5">📖</span>
+      <span>Notes</span>
+    </button>
+    <button onclick="switchPage('practice')" data-mnav="practice" class="mnav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-bold text-slate-500 dark:text-slate-400">
+      <span class="text-lg leading-none mb-0.5">🎯</span>
+      <span>Quiz</span>
+    </button>
+    <button onclick="switchPage('community')" data-mnav="community" class="mnav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-bold text-slate-500 dark:text-slate-400">
+      <span class="text-lg leading-none mb-0.5">📱</span>
+      <span>QR & Ask</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       SINGLE FLOATING "+" BUTTON (GATED BY PASSWORD: lalitmohanb274)
+       ===================================================================== -->
+  <button id="floating-creator-plus-btn"
+          type="button"
+          onclick="handleFloatingPlusClick()"
+          aria-label="Creator Upload Platform"
+          title="Creator Upload Platform"
+          class="floating-plus-btn fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-emerald-950 border-2 border-emerald-950/20 shadow-2xl flex items-center justify-center text-3xl font-extrabold leading-none transition-transform active:scale-90 hover:scale-105 cursor-pointer">
+    +
+  </button>
+
+  <!-- =====================================================================
+       MODAL 1: PASSWORD ENTRY MODAL (EXACT PIN: lalitmohanb274)
+       ===================================================================== -->
+  <div id="creator-auth-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">🔐 Creator Gate</span>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Enter Creator Code</h3>
+        </div>
+        <button type="button" onclick="closeCreatorAuthModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600 dark:text-slate-400">
+        Enter the case-sensitive creator password to open the <strong>Edu Spark Upload Platform</strong>.
+      </p>
+
+      <form onsubmit="verifyCreatorCode(event)" class="space-y-3.5">
+        <div>
+          <label for="creator-code-input" class="block text-xs font-bold uppercase text-slate-500 mb-1">Creator Password</label>
+          <input type="password" id="creator-code-input" required autocomplete="off" placeholder="Enter password..."
+                 class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm shadow transition">
+          Unlock Upload Platform →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: DEDICATED CREATOR UPLOAD PLATFORM WORKSPACE
+       (Offers: Upload Video, Upload Quiz, Upload Flashcard, Export HTML, Lock)
+       ===================================================================== -->
+  <div id="creator-platform-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border border-emerald-500/40 dark:border-slate-800 max-h-[92vh] overflow-y-auto space-y-5">
+      
+      <!-- Platform Header + Lock & Export Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3.5">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <span>✅ Verified Creator Workspace</span>
+          </span>
+          <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Edu Spark Upload Platform</h3>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="exportUpdatedHTML()"
+                  class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs shadow transition">
+            ⬇️ Download index.html
+          </button>
+          <button type="button" onclick="lockCreatorSession()"
+                  class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-700 dark:text-slate-200 hover:text-red-600 font-bold text-xs transition">
+            🔒 Lock
+          </button>
+          <button type="button" onclick="closeCreatorPlatformModal()"
+                  class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+        </div>
+      </div>
+
+      <!-- Three Clear Upload Choices: Upload Video | Upload Quiz | Upload Flashcard -->
+      <div class="grid grid-cols-3 gap-2 bg-slate-100 dark:bg-slate-800/90 p-1.5 rounded-2xl">
+        <button type="button" id="tab-upload-video" onclick="switchCreatorTab('video')"
+                class="creator-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-700 text-white shadow transition">
+          🎬 Upload Video
+        </button>
+        <button type="button" id="tab-upload-quiz" onclick="switchCreatorTab('quiz')"
+                class="creator-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition">
+          📝 Upload Quiz
+        </button>
+        <button type="button" id="tab-upload-flashcard" onclick="switchCreatorTab('flashcard')"
+                class="creator-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition">
+          🃏 Upload Flashcard
+        </button>
+      </div>
+
+      <!-- TAB 1: UPLOAD VIDEO -->
+      <form id="panel-upload-video" onsubmit="handleAddVideo(event)" class="creator-panel space-y-3.5">
+        <p class="text-xs text-slate-600 dark:text-slate-400 bg-emerald-50 dark:bg-emerald-950/50 p-3 rounded-xl border border-emerald-200/70 dark:border-emerald-800/50">
+          Paste any YouTube video or Shorts link from <strong>@edusparkofficial001</strong>. Tapping the video card on the website redirects students straight to YouTube to play it.
+        </p>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">YouTube Video or Shorts Link *</label>
+          <input type="url" id="new-video-url" required oninput="previewYouTubeThumbnail()"
+                 placeholder="https://youtu.be/... or https://youtube.com/watch?v=..."
+                 class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div id="new-video-preview-box" class="hidden rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+          <img id="new-video-thumb-preview" src="" alt="Thumbnail Preview" class="w-full h-40 object-cover" />
+          <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 px-3 py-1.5">✅ YouTube Video Detected! Thumbnail ready.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Video Title *</label>
+            <input type="text" id="new-video-title" required placeholder="e.g., Refraction of Light | Class 10"
+                   class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Category</label>
+            <select id="new-video-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500">
+              <option value="Class 10 Science">Class 10 Science</option>
+              <option value="Biology">Biology</option>
+              <option value="Foundation Science">Foundation Science</option>
+              <option value="Shorts">Shorts</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Short Description</label>
+          <input type="text" id="new-video-desc" placeholder="Brief summary of what students will learn..."
+                 class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm shadow transition">
+          ✅ Publish Video to Videos Hub
+        </button>
+      </form>
+
+      <!-- TAB 2: UPLOAD QUIZ QUESTION -->
+      <form id="panel-upload-quiz" onsubmit="handleAddQuizQuestion(event)" class="creator-panel hidden space-y-3">
+        <p class="text-xs text-slate-600 dark:text-slate-400 bg-amber-50 dark:bg-amber-950/30 p-3 rounded-xl border border-amber-200/80 dark:border-amber-800/40">
+          Add a new multiple-choice question directly into the <strong>Board Exam Quick Quiz</strong> section.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Subject / Category *</label>
+            <input type="text" id="new-qz-subject" required placeholder="e.g., Class 10 Science"
+                   class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Correct Option *</label>
+            <select id="new-qz-correct" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500">
+              <option value="0">Option A</option>
+              <option value="1">Option B</option>
+              <option value="2">Option C</option>
+              <option value="3">Option D</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Quiz Question *</label>
+          <textarea id="new-qz-question" rows="2" required placeholder="Type your question..."
+                    class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input type="text" id="new-qz-opt0" required placeholder="Option A"
+                 class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <input type="text" id="new-qz-opt1" required placeholder="Option B"
+                 class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <input type="text" id="new-qz-opt2" required placeholder="Option C"
+                 class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <input type="text" id="new-qz-opt3" required placeholder="Option D"
+                 class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Explanation *</label>
+          <textarea id="new-qz-explanation" rows="2" required placeholder="Explain why the correct option is right..."
+                    class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm shadow transition">
+          ✅ Publish Quiz Question
+        </button>
+      </form>
+
+      <!-- TAB 3: UPLOAD FLASHCARD -->
+      <form id="panel-upload-flashcard" onsubmit="handleAddFlashcard(event)" class="creator-panel hidden space-y-3.5">
+        <p class="text-xs text-slate-600 dark:text-slate-400 bg-emerald-50 dark:bg-emerald-950/50 p-3 rounded-xl border border-emerald-200/70 dark:border-emerald-800/50">
+          Create a new flip flashcard for quick revision in the <strong>Concept Flashcards</strong> deck.
+        </p>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Subject / Category *</label>
+          <input type="text" id="new-fc-subject" required placeholder="e.g., Class 10 Biology"
+                 class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Front (Question / Concept Term) *</label>
+          <textarea id="new-fc-front" rows="2" required placeholder="Enter the front of the flashcard..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Back (Answer / Key Note) *</label>
+          <textarea id="new-fc-back" rows="3" required placeholder="Enter the answer shown on flip..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm shadow transition">
+          ✅ Publish Flashcard
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: FULL-SCREEN QR CODE PREVIEW MODAL (1000462523.jpg)
+       ===================================================================== -->
+  <div id="qr-preview-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-6 shadow-2xl border-2 border-amber-400 text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">🌿 Edu Spark Channel QR</span>
+        <button type="button" onclick="closeQrPreviewModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white p-2">
+        <img src="1000462523.jpg"
+             alt="Edu Spark Channel QR Code Full Screen"
+             onerror="this.onerror=null;this.src='https://placehold.co/512x512/052e16/fbbf24?text=EDU+SPARK+QR';"
+             class="w-full aspect-square object-contain rounded-xl mx-auto" />
+      </div>
+
+      <div>
+        <p class="font-display font-extrabold text-base text-slate-900 dark:text-white">EDU SPARK (@edusparkofficial001)</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Scan with your camera or QR scanner to open YouTube</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="copyChannelLink()" class="py-2.5 px-3 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-bold text-xs">
+          📋 Copy Link
+        </button>
+        <a href="https://youtube.com/@edusparkofficial001?si=nkX7wqZQZx2GUMbn" target="_blank" rel="noopener noreferrer"
+           class="py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs flex items-center justify-center">
+          ▶ Open YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: STUDY NOTE READER MODAL
+       ===================================================================== -->
+  <div id="note-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div>
+          <span id="modal-note-tag" class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold uppercase"></span>
+          <h3 id="modal-note-title" class="text-xl font-extrabold text-slate-900 dark:text-white mt-1"></h3>
+        </div>
+        <button onclick="closeNoteModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold shrink-0">✕</button>
+      </div>
+
+      <p id="modal-note-summary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+      <div class="bg-emerald-50/70 dark:bg-emerald-950/40 rounded-2xl p-4 border border-emerald-200/70 dark:border-emerald-800/50 space-y-2">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">📌 Key Exam Revision Points</h4>
+        <ul id="modal-note-points" class="space-y-2 text-sm text-slate-800 dark:text-slate-200 list-disc pl-5"></ul>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 pt-2">
+        <a id="modal-note-video-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="flex-1 py-3 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm text-center flex items-center justify-center gap-1.5 shadow">
+          <span>▶ Watch Explanation on YouTube</span>
+        </a>
+        <button onclick="copyNoteText()"
+                class="py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs sm:text-sm">
+          📋 Copy Notes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT LOGIC
+       ===================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // APPLICATION STATE
+    // ---------------------------------------------------------------------
+    let videos = [];
+    let currentVideoCategory = "All";
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let currentFlashcardIndex = 0;
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+    let activeNote = null;
+    let isCreatorAuthenticated = false;
+
+    // ---------------------------------------------------------------------
+    // INITIALIZATION
+    // ---------------------------------------------------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        initTheme();
+        loadVideos();
+        loadCustomFlashcardsAndQuiz();
+        renderFeaturedVideos();
+        renderAllVideos();
+        renderNotes();
+        renderQuizQuestion();
+        renderFlashcard();
+        renderStudentRequests();
+        updateNavHighlight("home");
+      } catch (err) {
+        showToast("⚠️ Error initializing app state.", "error");
+      }
+    });
+
+    // ---------------------------------------------------------------------
+    // TOAST NOTIFICATION HELPER
+    // ---------------------------------------------------------------------
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      const bgClass = type === "error"
+        ? "bg-red-600 text-white"
+        : "bg-emerald-900 text-white border border-amber-400/60";
+      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 transition-all duration-300 pointer-events-auto`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // ---------------------------------------------------------------------
+    // DARK / LIGHT THEME TOGGLE
+    // ---------------------------------------------------------------------
+    function initTheme() {
+      const savedTheme = localStorage.getItem("eduspark_theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("eduspark_theme", isDark ? "dark" : "light");
+    }
+
+    // ---------------------------------------------------------------------
+    // SINGLE-PAGE NAVIGATION ROUTER
+    // ---------------------------------------------------------------------
+    function switchPage(pageId) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      updateNavHighlight(pageId);
+    }
+
+    function updateNavHighlight(activePage) {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.nav === activePage) {
+          btn.classList.add("bg-emerald-700", "text-white", "shadow-sm");
+          btn.classList.remove("text-slate-700", "dark:text-slate-300");
+        } else {
+          btn.classList.remove("bg-emerald-700", "text-white", "shadow-sm");
+          btn.classList.add("text-slate-700", "dark:text-slate-300");
+        }
+      });
+
+      document.querySelectorAll(".mnav-btn").forEach(btn => {
+        if (btn.dataset.mnav === activePage) {
+          btn.classList.add("text-emerald-700", "dark:text-emerald-400", "bg-emerald-50", "dark:bg-emerald-950/60");
+          btn.classList.remove("text-slate-500", "dark:text-slate-400");
+        } else {
+          btn.classList.remove("text-emerald-700", "dark:text-emerald-400", "bg-emerald-50", "dark:bg-emerald-950/60");
+          btn.classList.add("text-slate-500", "dark:text-slate-400");
+        }
+      });
+    }
+
+    // ---------------------------------------------------------------------
+    // QR CODE PREVIEW MODAL & CHANNEL SHARE / COPY
+    // ---------------------------------------------------------------------
+    function openQrPreviewModal() {
+      document.getElementById("qr-preview-modal").classList.remove("hidden");
+    }
+
+    function closeQrPreviewModal() {
+      document.getElementById("qr-preview-modal").classList.add("hidden");
+    }
+
+    function copyChannelLink() {
+      try {
+        const tempInput = document.createElement("input");
+        tempInput.value = CHANNEL_URL;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast("📋 Channel link copied! Share it with friends.");
+      } catch (e) {
+        showToast("⚠️ Could not copy link automatically.", "error");
+      }
+    }
+
+    function shareChannel() {
+      if (navigator.share) {
+        navigator.share({
+          title: "Edu Spark: Ignite Your Curiosity",
+          text: "Learn Science concepts, Board Exam notes & smart study tips on Edu Spark!",
+          url: CHANNEL_URL
+        }).catch(() => {});
+      } else {
+        copyChannelLink();
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // FLOATING "+" BUTTON -> PIN GATE (lalitmohanb274) -> CREATOR PLATFORM
+    // ---------------------------------------------------------------------
+    function handleFloatingPlusClick() {
+      if (isCreatorAuthenticated) {
+        openCreatorPlatformModal();
+      } else {
+        openCreatorAuthModal();
+      }
+    }
+
+    function openCreatorAuthModal() {
+      const input = document.getElementById("creator-code-input");
+      if (input) input.value = "";
+      document.getElementById("creator-auth-modal").classList.remove("hidden");
+      setTimeout(() => input && input.focus(), 80);
+    }
+
+    function closeCreatorAuthModal() {
+      document.getElementById("creator-auth-modal").classList.add("hidden");
+    }
+
+    function verifyCreatorCode(e) {
+      e.preventDefault();
+      const enteredCode = document.getElementById("creator-code-input").value;
+      // Strict case-sensitive password check: lalitmohanb274
+      if (enteredCode === CREATOR_PIN) {
+        isCreatorAuthenticated = true;
+        closeCreatorAuthModal();
+        openCreatorPlatformModal();
+        showToast("🔓 Creator Upload Platform unlocked!");
+      } else {
+        showToast("❌ Invalid creator code. Access denied.", "error");
+      }
+    }
+
+    function openCreatorPlatformModal(defaultTab = "video") {
+      if (!isCreatorAuthenticated) {
+        openCreatorAuthModal();
+        return;
+      }
+      switchCreatorTab(defaultTab);
+      document.getElementById("creator-platform-modal").classList.remove("hidden");
+    }
+
+    function closeCreatorPlatformModal() {
+      document.getElementById("creator-platform-modal").classList.add("hidden");
+    }
+
+    function lockCreatorSession() {
+      isCreatorAuthenticated = false;
+      closeCreatorPlatformModal();
+      renderAllVideos();
+      showToast("🔒 Creator session locked. Upload controls hidden.");
+    }
+
+    function switchCreatorTab(tabName) {
+      const tabs = {
+        video: { btn: "tab-upload-video", panel: "panel-upload-video" },
+        quiz: { btn: "tab-upload-quiz", panel: "panel-upload-quiz" },
+        flashcard: { btn: "tab-upload-flashcard", panel: "panel-upload-flashcard" }
+      };
+
+      Object.keys(tabs).forEach(key => {
+        const btnEl = document.getElementById(tabs[key].btn);
+        const panelEl = document.getElementById(tabs[key].panel);
+        if (key === tabName) {
+          btnEl.className = "creator-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-700 text-white shadow transition";
+          panelEl.classList.remove("hidden");
+        } else {
+          btnEl.className = "creator-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition";
+          panelEl.classList.add("hidden");
+        }
+      });
+    }
+
+    // ---------------------------------------------------------------------
+    // VIDEOS MANAGEMENT (CLICKS REDIRECT TO YOUTUBE)
+    // ---------------------------------------------------------------------
+    function loadVideos() {
+      const saved = localStorage.getItem("eduspark_custom_videos");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            videos = parsed;
+            return;
+          }
+        } catch (e) {}
+      }
+      videos = [...DEFAULT_VIDEOS];
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /^([a-zA-Z0-9_-]{11})$/
+      ];
+      for (const pattern of patterns) {
+        const match = url.trim().match(pattern);
+        if (match && match[1]) return match[1];
+      }
+      return null;
+    }
+
+    function getYouTubeWatchUrl(videoId) {
+      return `https://www.youtube.com/watch?v=${videoId}`;
+    }
+
+    function getYouTubeThumbnail(videoId) {
+      return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+    }
+
+    function createVideoCardHTML(video, allowDelete = false) {
+      const watchUrl = getYouTubeWatchUrl(video.id);
+      const thumbUrl = getYouTubeThumbnail(video.id);
+      const showDeleteBtn = allowDelete && isCreatorAuthenticated && video.isCustom;
+
+      return `
+        <div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all flex flex-col">
+          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video bg-slate-900 overflow-hidden">
+            <img src="${thumbUrl}" alt="${video.title}" loading="lazy"
+                 onerror="this.src='https://placehold.co/640x360/064e3b/fbbf24?text=EDU+SPARK+VIDEO'"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-emerald-950/90 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider border border-amber-400/40">
+              ${video.category}
+            </span>
+            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-white text-[10px] font-bold">
+              Watch on YouTube ↗
+            </span>
+          </a>
+
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+                 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 line-clamp-2 leading-snug block">
+                ${video.title}
+              </a>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2">
+                ${video.description || "Watch full explanation on Edu Spark YouTube channel."}
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 py-2 px-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs text-center flex items-center justify-center gap-1.5 transition">
+                <span>▶ Play on YouTube</span>
+              </a>
+              ${showDeleteBtn ? `
+                <button type="button" onclick="deleteCustomVideo('${video.id}')" title="Remove Video"
+                        class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-red-100 text-red-600 text-xs font-bold">
+                  🗑️
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeaturedVideos() {
+      const grid = document.getElementById("featured-videos-grid");
+      grid.innerHTML = videos.slice(0, 4).map(v => createVideoCardHTML(v, false)).join("");
+    }
+
+    function filterVideos(category) {
+      currentVideoCategory = category;
+      document.querySelectorAll(".vcat-btn").forEach(btn => {
+        if (btn.dataset.vcat === category) {
+          btn.className = "vcat-btn px-4 py-2 rounded-full text-xs font-bold bg-emerald-700 text-white shrink-0";
+        } else {
+          btn.className = "vcat-btn px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0";
+        }
+      });
+      renderAllVideos();
+    }
+
+    function renderAllVideos() {
+      const grid = document.getElementById("all-videos-grid");
+      const query = (document.getElementById("video-search-input")?.value || "").toLowerCase().trim();
+
+      const filtered = videos.filter(v => {
+        const matchesCat = currentVideoCategory === "All" || v.category === currentVideoCategory;
+        const matchesQuery = !query || v.title.toLowerCase().includes(query) || (v.description && v.description.toLowerCase().includes(query));
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <p class="text-3xl mb-2">🔍</p>
+            <p class="font-bold text-slate-800 dark:text-white">No matching videos found</p>
+            <p class="text-xs text-slate-500 mt-1">Try another keyword or category.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(v => createVideoCardHTML(v, true)).join("");
+    }
+
+    function previewYouTubeThumbnail() {
+      const url = document.getElementById("new-video-url").value;
+      const vidId = extractYouTubeId(url);
+      const previewBox = document.getElementById("new-video-preview-box");
+      const previewImg = document.getElementById("new-video-thumb-preview");
+      if (vidId) {
+        previewImg.src = getYouTubeThumbnail(vidId);
+        previewBox.classList.remove("hidden");
+      } else {
+        previewBox.classList.add("hidden");
+      }
+    }
+
+    function handleAddVideo(e) {
+      e.preventDefault();
+      if (!isCreatorAuthenticated) {
+        openCreatorAuthModal();
+        return;
+      }
+
+      const url = document.getElementById("new-video-url").value;
+      const title = document.getElementById("new-video-title").value.trim();
+      const category = document.getElementById("new-video-category").value;
+      const desc = document.getElementById("new-video-desc").value.trim();
+
+      const vidId = extractYouTubeId(url);
+      if (!vidId) {
+        showToast("❌ Please paste a valid YouTube video or Shorts link.", "error");
+        return;
+      }
+
+      const newVideo = {
+        id: vidId,
+        title: title,
+        category: category,
+        duration: category === "Shorts" ? "Short" : "Video",
+        description: desc || "Watch this lesson on Edu Spark (@edusparkofficial001).",
+        featured: true,
+        isCustom: true
+      };
+
+      videos.unshift(newVideo);
+      localStorage.setItem("eduspark_custom_videos", JSON.stringify(videos));
+
+      renderFeaturedVideos();
+      renderAllVideos();
+      e.target.reset();
+      document.getElementById("new-video-preview-box").classList.add("hidden");
+      closeCreatorPlatformModal();
+      switchPage("videos");
+      showToast("🎉 Video added! Clicking it redirects straight to YouTube.");
+    }
+
+    function deleteCustomVideo(vidId) {
+      if (!isCreatorAuthenticated) return;
+      videos = videos.filter(v => v.id !== vidId);
+      localStorage.setItem("eduspark_custom_videos", JSON.stringify(videos));
+      renderFeaturedVideos();
+      renderAllVideos();
+      showToast("🗑️ Video removed.");
+    }
+
+    // ---------------------------------------------------------------------
+    // CUSTOM FLASHCARDS & QUIZ PERSISTENCE
+    // ---------------------------------------------------------------------
+    function loadCustomFlashcardsAndQuiz() {
+      const savedCards = localStorage.getItem("eduspark_custom_flashcards");
+      if (savedCards) {
+        try {
+          const parsedCards = JSON.parse(savedCards);
+          if (Array.isArray(parsedCards) && parsedCards.length > 0) {
+            FLASHCARDS = parsedCards;
+          }
+        } catch (e) {}
+      }
+
+      const savedQuiz = localStorage.getItem("eduspark_custom_quiz");
+      if (savedQuiz) {
+        try {
+          const parsedQuiz = JSON.parse(savedQuiz);
+          if (Array.isArray(parsedQuiz) && parsedQuiz.length > 0) {
+            QUIZ_QUESTIONS = parsedQuiz;
+          }
+        } catch (e) {}
+      }
+    }
+
+    function handleAddFlashcard(e) {
+      e.preventDefault();
+      if (!isCreatorAuthenticated) {
+        openCreatorAuthModal();
+        return;
+      }
+
+      const subject = document.getElementById("new-fc-subject").value.trim();
+      const front = document.getElementById("new-fc-front").value.trim();
+      const back = document.getElementById("new-fc-back").value.trim();
+
+      FLASHCARDS.push({ front, back, subject });
+      localStorage.setItem("eduspark_custom_flashcards", JSON.stringify(FLASHCARDS));
+
+      currentFlashcardIndex = FLASHCARDS.length - 1;
+      renderFlashcard();
+      e.target.reset();
+      closeCreatorPlatformModal();
+      switchPage("practice");
+      showToast("🃏 Flashcard added to deck!");
+    }
+
+    function handleAddQuizQuestion(e) {
+      e.preventDefault();
+      if (!isCreatorAuthenticated) {
+        openCreatorAuthModal();
+        return;
+      }
+
+      const subject = document.getElementById("new-qz-subject").value.trim();
+      const question = document.getElementById("new-qz-question").value.trim();
+      const options = [
+        document.getElementById("new-qz-opt0").value.trim(),
+        document.getElementById("new-qz-opt1").value.trim(),
+        document.getElementById("new-qz-opt2").value.trim(),
+        document.getElementById("new-qz-opt3").value.trim()
+      ];
+      const correct = parseInt(document.getElementById("new-qz-correct").value, 10);
+      const explanation = document.getElementById("new-qz-explanation").value.trim();
+
+      QUIZ_QUESTIONS.push({ subject, question, options, correct, explanation });
+      localStorage.setItem("eduspark_custom_quiz", JSON.stringify(QUIZ_QUESTIONS));
+
+      currentQuizIndex = QUIZ_QUESTIONS.length - 1;
+      renderQuizQuestion();
+      e.target.reset();
+      closeCreatorPlatformModal();
+      switchPage("practice");
+      showToast("📝 Quiz question added!");
+    }
+
+    // Export updated single-file HTML right from mobile phone
+    function exportUpdatedHTML() {
+      try {
+        const cleanVideos = videos.map(({ isCustom, ...rest }) => rest);
+        let updatedDocHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        updatedDocHTML = updatedDocHTML.replace(
+          /const DEFAULT_VIDEOS = \[[\s\S]*?\];/,
+          `const DEFAULT_VIDEOS = ${JSON.stringify(cleanVideos, null, 2)};`
+        );
+        updatedDocHTML = updatedDocHTML.replace(
+          /const DEFAULT_FLASHCARDS = \[[\s\S]*?\];/,
+          `const DEFAULT_FLASHCARDS = ${JSON.stringify(FLASHCARDS, null, 2)};`
+        );
+        updatedDocHTML = updatedDocHTML.replace(
+          /const DEFAULT_QUIZ_QUESTIONS = \[[\s\S]*?\];/,
+          `const DEFAULT_QUIZ_QUESTIONS = ${JSON.stringify(QUIZ_QUESTIONS, null, 2)};`
+        );
+
+        const blob = new Blob([updatedDocHTML], { type: "text/html" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "index.html";
+        link.click();
+        showToast("⬇️ Updated index.html downloaded!");
+      } catch (e) {
+        showToast("⚠️ Could not export file.", "error");
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // NOTES & IMPORTANT Q&A LIBRARY
+    // ---------------------------------------------------------------------
+    function renderNotes() {
+      const grid = document.getElementById("notes-grid");
+      const query = (document.getElementById("notes-search-input")?.value || "").toLowerCase().trim();
+
+      const filtered = STUDY_NOTES.filter(n =>
+        !query ||
+        n.title.toLowerCase().includes(query) ||
+        n.subject.toLowerCase().includes(query) ||
+        n.summary.toLowerCase().includes(query) ||
+        n.keyPoints.some(p => p.toLowerCase().includes(query))
+      );
+
+      grid.innerHTML = filtered.map(note => `
+        <div onclick="openNoteModal('${note.id}')"
+             class="cursor-pointer group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold">
+                ${note.subject}
+              </span>
+              <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">${note.tag} • ${note.readTime}</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+              ${note.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
+              ${note.summary}
+            </p>
+          </div>
+          <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span>Read Full Notes & Q&A</span>
+            <span>→</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openNoteModal(noteId) {
+      const note = STUDY_NOTES.find(n => n.id === noteId);
+      if (!note) return;
+      activeNote = note;
+
+      document.getElementById("modal-note-tag").textContent = `${note.subject} • ${note.tag}`;
+      document.getElementById("modal-note-title").textContent = note.title;
+      document.getElementById("modal-note-summary").textContent = note.summary;
+      document.getElementById("modal-note-points").innerHTML = note.keyPoints.map(pt => `<li>${pt}</li>`).join("");
+
+      const vidBtn = document.getElementById("modal-note-video-btn");
+      vidBtn.href = note.videoId ? getYouTubeWatchUrl(note.videoId) : CHANNEL_URL;
+
+      document.getElementById("note-modal").classList.remove("hidden");
+    }
+
+    function closeNoteModal() {
+      document.getElementById("note-modal").classList.add("hidden");
+    }
+
+    function copyNoteText() {
+      if (!activeNote) return;
+      const text = `${activeNote.title} (${activeNote.subject})\n\n${activeNote.summary}\n\nKey Points:\n- ${activeNote.keyPoints.join("\n- ")}`;
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("📋 Notes copied to clipboard!");
+    }
+
+    // ---------------------------------------------------------------------
+    // INTERACTIVE QUIZ ENGINE
+    // ---------------------------------------------------------------------
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[currentQuizIndex];
+      quizAnswered = false;
+      document.getElementById("quiz-progress").textContent = `Question ${currentQuizIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+      const badge = document.getElementById("quiz-subject-badge");
+      if (q.subject) {
+        badge.textContent = q.subject;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+      document.getElementById("quiz-question").textContent = q.question;
+      document.getElementById("quiz-explanation").classList.add("hidden");
+      document.getElementById("quiz-next-btn").classList.add("hidden");
+
+      const optionsDiv = document.getElementById("quiz-options");
+      optionsDiv.innerHTML = q.options.map((opt, idx) => `
+        <button onclick="selectQuizOption(${idx}, this)"
+                class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 font-semibold text-sm transition">
+          ${String.fromCharCode(65 + idx)}. ${opt}
+        </button>
+      `).join("");
+    }
+
+    function selectQuizOption(selectedIdx, btnEl) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = QUIZ_QUESTIONS[currentQuizIndex];
+      const allBtns = document.querySelectorAll(".quiz-opt-btn");
+
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.correct) {
+          b.classList.remove("bg-slate-50", "dark:bg-slate-800");
+          b.classList.add("bg-emerald-600", "text-white", "border-emerald-600");
+        }
+      });
+
+      if (selectedIdx === q.correct) {
+        quizScore++;
+        document.getElementById("quiz-score-badge").textContent = `Score: ${quizScore}`;
+      } else {
+        btnEl.classList.remove("bg-slate-50", "dark:bg-slate-800");
+        btnEl.classList.add("bg-red-600", "text-white", "border-red-600");
+      }
+
+      const exp = document.getElementById("quiz-explanation");
+      exp.innerHTML = `<strong>Explanation:</strong> ${q.explanation}`;
+      exp.classList.remove("hidden");
+
+      const nextBtn = document.getElementById("quiz-next-btn");
+      nextBtn.textContent = currentQuizIndex < QUIZ_QUESTIONS.length - 1 ? "Next Question →" : "Restart Quiz ↺";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIndex < QUIZ_QUESTIONS.length - 1) {
+        currentQuizIndex++;
+      } else {
+        showToast(`🏆 Quiz Completed! Final Score: ${quizScore}/${QUIZ_QUESTIONS.length}`);
+        currentQuizIndex = 0;
+        quizScore = 0;
+        document.getElementById("quiz-score-badge").textContent = "Score: 0";
+      }
+      renderQuizQuestion();
+    }
+
+    // ---------------------------------------------------------------------
+    // FLASHCARDS
+    // ---------------------------------------------------------------------
+    function renderFlashcard() {
+      const card = FLASHCARDS[currentFlashcardIndex];
+      document.getElementById("flashcard-inner").classList.remove("rotate-y-180");
+      document.getElementById("flashcard-front").textContent = card.front;
+      document.getElementById("flashcard-back").textContent = card.back;
+      document.getElementById("flashcard-counter").textContent = `${currentFlashcardIndex + 1} / ${FLASHCARDS.length}`;
+      const subjEl = document.getElementById("flashcard-subject");
+      if (card.subject) {
+        subjEl.textContent = card.subject;
+        subjEl.classList.remove("hidden");
+      } else {
+        subjEl.classList.add("hidden");
+      }
+    }
+
+    function flipFlashcard() {
+      document.getElementById("flashcard-inner").classList.toggle("rotate-y-180");
+    }
+
+    function nextFlashcard() {
+      currentFlashcardIndex = (currentFlashcardIndex + 1) % FLASHCARDS.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      currentFlashcardIndex = (currentFlashcardIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      renderFlashcard();
+    }
+
+    // ---------------------------------------------------------------------
+    // POMODORO STUDY TIMER
+    // ---------------------------------------------------------------------
+    function updatePomodoroDisplay() {
+      const mins = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+      const secs = String(pomoSeconds % 60).padStart(2, "0");
+      document.getElementById("pomodoro-display").textContent = `${mins}:${secs}`;
+    }
+
+    function togglePomodoro() {
+      const btn = document.getElementById("pomo-start-btn");
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        btn.textContent = "▶ Resume Focus";
+      } else {
+        btn.textContent = "⏸ Pause";
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            updatePomodoroDisplay();
+          } else {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            btn.textContent = "▶ Start Focus";
+            showToast("🎉 25-Minute Study Session Complete! Take a 5-min break.");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPomodoro() {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoSeconds = 25 * 60;
+      updatePomodoroDisplay();
+      document.getElementById("pomo-start-btn").textContent = "▶ Start Focus";
+    }
+
+    // ---------------------------------------------------------------------
+    // STUDENT TOPIC REQUEST BOX
+    // ---------------------------------------------------------------------
+    function submitTopicRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById("req-name").value.trim();
+      const subject = document.getElementById("req-subject").value;
+      const topic = document.getElementById("req-topic").value.trim();
+
+      const existing = JSON.parse(localStorage.getItem("eduspark_requests") || "[]");
+      existing.unshift({ name, subject, topic, date: new Date().toLocaleDateString() });
+      localStorage.setItem("eduspark_requests", JSON.stringify(existing.slice(0, 5)));
+
+      e.target.reset();
+      renderStudentRequests();
+      showToast("✅ Topic request saved! Thank you for suggesting.");
+    }
+
+    function renderStudentRequests() {
+      const list = document.getElementById("student-requests-list");
+      const existing = JSON.parse(localStorage.getItem("eduspark_requests") || "[]");
+      if (existing.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400">Be the first to suggest an upcoming video topic!</p>`;
+        return;
+      }
+      list.innerHTML = `<p class="text-xs font-extrabold uppercase text-slate-400">Recent Topic Requests</p>` +
+        existing.map(r => `
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs">
+            <span class="font-bold text-emerald-700 dark:text-emerald-400">${r.subject}:</span>
+            <span class="text-slate-700 dark:text-slate-200">${r.topic}</span>
+            <span class="text-[10px] text-slate-400 block mt-0.5">Requested by ${r.name}</span>
+          </div>
+        `).join("");
+    }
+  </script>
+</body>
+</html>
